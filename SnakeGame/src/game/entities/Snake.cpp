@@ -1,16 +1,22 @@
 #include "game/entities/Snake.h"
 #include "engine/math/vector2C.h"
-#include "engine/systems/input/inputTypes.h"
+#include "engine/systems/input/inputQueue.h"
 
 namespace sg {
 
-    namespace en = Engine;
-    namespace ei = en::Input;
-    
+    namespace en = Engine;    
 
     Snake::Snake(std::size_t capacity)
-        : m_segments(capacity),
-          m_snakeEvents(2, {'W', 'A', 'S', 'D'}, {ei::Action::UP, ei::Action::LEFT, ei::Action::DOWN, ei::Action::RIGHT}) {}
+        : m_segments(capacity), m_snakeEvents(2,
+            {
+                {'W', static_cast<std::uint32_t>(Direction::UP)},
+                {'A', static_cast<std::uint32_t>(Direction::LEFT)},
+                {'S', static_cast<std::uint32_t>(Direction::DOWN)},
+                {'D', static_cast<std::uint32_t>(Direction::RIGHT)}
+            },
+            0
+        )
+    {}
 
     void Snake::incrementScore() noexcept {
         m_score++;
@@ -21,7 +27,7 @@ namespace sg {
     }
 
     void Snake::setup() {
-        m_currDirection = ei::Action::RIGHT;
+        m_currDirection = Direction::RIGHT;
         m_segments.push({2, 1});
     }
 
@@ -37,22 +43,22 @@ namespace sg {
         return m_sprite;
     }
 
-    void Snake::setDirection(ei::KeyAction action, std::uint64_t tick) {
+    void Snake::setDirection(Engine::Input::ActionId action) {
 
-        if(action.m_action == ei::Action::EXIT || action.m_action == ei::Action::NONE) {
+        if(static_cast<Direction>(action) == Direction::NONE) {
             return;
         }
         
-        if(!opposite(action.m_action)) {
-            m_currDirection = action.m_action;
+        if(!opposite(static_cast<Direction>(action))) {
+            m_currDirection = static_cast<Direction>(action);
         }
     }
 
-    bool Snake::opposite(ei::Action action) {
-        if(action == ei::Action::RIGHT && m_currDirection == ei::Action::LEFT) return true;
-        if(action == ei::Action::LEFT && m_currDirection == ei::Action::RIGHT) return true;
-        if(action == ei::Action::UP && m_currDirection == ei::Action::DOWN) return true;
-        if(action == ei::Action::DOWN && m_currDirection == ei::Action::UP) return true;
+    bool Snake::opposite(Direction direction) {
+        if(direction == Direction::RIGHT && m_currDirection == Direction::LEFT) return true;
+        if(direction == Direction::LEFT && m_currDirection == Direction::RIGHT) return true;
+        if(direction == Direction::UP && m_currDirection == Direction::DOWN) return true;
+        if(direction == Direction::DOWN && m_currDirection == Direction::UP) return true;
         return false;
     }
 
@@ -85,28 +91,7 @@ namespace sg {
     }
 
     void Snake::move() noexcept {
-        
-        switch(m_currDirection) {
-            
-            case ei::Action::RIGHT :
-                moveSnake({1, 0});
-                break;
-            
-            case ei::Action::LEFT :
-                moveSnake({-1, 0});
-                break;
-
-            case ei::Action::UP :
-                moveSnake({0, -1});
-                break;
-
-            case ei::Action::DOWN :
-                moveSnake({0, 1});
-                break;
-
-            default :
-                break;
-        }
+        moveSnake(directionVectorMap.at(m_currDirection));
     }
 
 
