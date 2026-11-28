@@ -1,7 +1,6 @@
 #include "engine/core/SceneManager.h"
 #include "game/Scenes/GameOver.h"
 #include "engine/assets/Utilities.h"
-#include "engine/systems/input/inputTypes.h"
 #include "engine/systems/input/inputQueue.h"
 #include <iostream>
 
@@ -22,7 +21,7 @@ namespace sg {
         
         auto translatedKey = events.translateKey(key - 32);
         
-        if(translatedKey == Engine::Input::Action::EXIT) {
+        if(static_cast<Engine::Core::Action> (translatedKey) == Engine::Core::Action::EXIT) {
             sceneManager.isRunning = false;
             return;
         }

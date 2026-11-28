@@ -21,7 +21,7 @@ namespace sg {
         virtual void onRender(Engine::Render::Window& window) override;
         virtual void onExit() override;
 
-        bool checkCollisionToSlef(Engine::Core::SceneManager& sceneManager, Engine::Input::Action control) noexcept;
+        bool checkCollisionToSlef(Engine::Core::SceneManager& sceneManager) noexcept;
         bool checkCollisionToWall(Engine::Core::SceneManager& sceneManager, Engine::Math::Rect<float> snakeHead) noexcept;
         void drawSnake(Engine::Render::Window& window) noexcept;
 

@@ -29,12 +29,11 @@ namespace sg {
 
     void GameplayScene::onUpdate(Engine::Core::SceneManager& sceneManager, Engine::Input::i_Queue& events, std::uint64_t tick, float dt) {
         Engine::Math::Rect<float> snakeHead;
-        Engine::Input::KeyAction control;
-        m_snake.m_snakeEvents.registerPress(tick);
-        events.registerPress(tick);
+        m_snake.m_snakeEvents.registerPress();
+        events.registerPress();
         while(!m_snake.m_snakeEvents.empty()) {
-            control = m_snake.m_snakeEvents.getPressedKeyForPollKey();
-            m_snake.setDirection(control, tick);
+            auto keyPress = m_snake.m_snakeEvents.getPressedKeyForPollKey();
+            m_snake.setDirection(keyPress);
         }
         m_snake.move();
         snakeHead.m_min = m_snake.head();
@@ -45,12 +44,11 @@ namespace sg {
             m_food.setPosition(Engine::Utility::randomInt(10, 48), Engine::Utility::randomInt(5, 28));
         }
 
-        auto systemControl = events.getPressedKeyForPollKey().m_action;
+        auto systemAction = events.getPressedKeyForPollKey();
 
-        if(checkCollisionToSlef(sceneManager, systemControl) || checkCollisionToWall(sceneManager, snakeHead)) {
-            return;
-        }
+        if(static_cast<Engine::Core::Action> (systemAction) == Engine::Core::Action::EXIT)  return;
 
+        if(checkCollisionToSlef(sceneManager) || checkCollisionToWall(sceneManager, snakeHead)) return;
     }
 
     void GameplayScene::onRender(Engine::Render::Window& window) {
@@ -73,8 +71,8 @@ namespace sg {
         m_snake.setup();
     }
 
-    bool GameplayScene::checkCollisionToSlef(Engine::Core::SceneManager& sceneManager, Engine::Input::Action control) noexcept {
-        if(control == Engine::Input::Action::EXIT || m_snake.didSelfCollide()) {
+    bool GameplayScene::checkCollisionToSlef(Engine::Core::SceneManager& sceneManager) noexcept {
+        if(m_snake.didSelfCollide()) {
             sceneManager.popScene();
             sceneManager.pushScene(static_cast<std::size_t> (sg::SceneEnum::GameOver));
             return true;
