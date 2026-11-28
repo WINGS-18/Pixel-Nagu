@@ -1,32 +1,37 @@
 #pragma once
 
 #include "ctl/ring_buffer.hpp"
-#include "engine/systems/input/inputTypes.h"
-#include <array>
+#include "ctl/static_flat_map.hpp"
+#include <cstdint>
 
 namespace Engine::Input {
 
-    struct KeyAction {
-        std::uint64_t m_tick;
-        Action m_action;
-    };
+    using ActionId = std::uint32_t;
+
+    static constexpr std::size_t MAX_SIZE = 20;
+
+    //////////////////////////////
+    ///////free functions/////////
+    //////////////////////////////
+
+    bool isKeyDown(int key) noexcept;
 
     class i_Queue {
     private:
-        ctl::ring_buffer<KeyAction> m_keyboardBuffer;
-        std::vector<int> m_monitoredKeys;
-        std::array<Action, 256> m_actionHash {};
+        ctl::static_flat_map<int, ActionId, 20> m_bindings;
+        ctl::ring_buffer<ActionId> m_keyboardBuffer;
+        ActionId m_nullType;
 
     public:
-        i_Queue(std::size_t size, const std::vector<int>& monitoredKeys, const std::vector<Action>& inorderToMonitoredKeys);
+        i_Queue(std::size_t size, ctl::static_flat_map<int, ActionId, 20> bindings, ActionId nullType = ActionId{});
 
-        Action translateKey(int key) noexcept;
+        ActionId translateKey(int key) noexcept;
         
-        void registerPress(std::uint64_t tick) noexcept;
+        void registerPress() noexcept;
         // bool noise(Action currAction, Action prevAction) noexcept;
 
-        KeyAction getPressedKeyForPollKey() noexcept;
-        Action getPressedKeyForWaitKey() noexcept;
+        ActionId getPressedKeyForPollKey() noexcept;
+        ActionId getPressedKeyForWaitKey() noexcept;
 
         static void clean_os_buffer() noexcept;
         void cleanKeyboardBuffer() noexcept;

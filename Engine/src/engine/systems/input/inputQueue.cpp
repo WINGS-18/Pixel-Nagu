@@ -4,46 +4,39 @@
 
 namespace Engine::Input {
 
-    i_Queue::i_Queue(std::size_t size, const std::vector<int>& monitoredKeys, const std::vector<Action>& inorderToMonitoredKeys)
-    : m_keyboardBuffer(size), m_monitoredKeys(monitoredKeys) {
+    i_Queue::i_Queue(std::size_t size, ctl::static_flat_map<int, ActionId, 20> bindings, ActionId nullType)
+        : m_bindings(bindings), m_keyboardBuffer(size), m_nullType(nullType) {}
 
-        std::size_t count = std::min(m_monitoredKeys.size(), inorderToMonitoredKeys.size());
+    ActionId i_Queue::translateKey(int key) noexcept {
+        
+        if(m_bindings.contains(key)) {
+            return m_bindings.at(key);
+        }
 
-        for (std::size_t i = 0; i < count; i++) {
-            int key = m_monitoredKeys[i];
-            if (key >= 0 && static_cast<std::size_t>(key) < m_actionHash.size()) {
-                m_actionHash[key] = inorderToMonitoredKeys[i];
+        return m_nullType;
+    }
+
+    void i_Queue::registerPress() noexcept {
+        
+        for(int key : m_bindings.keys()) {
+            if(Input::isKeyDown(key)) {
+                m_keyboardBuffer.push(m_bindings.at(key));
             }
         }
+
     }
 
-    Action i_Queue::translateKey(int key) noexcept {
-
-        if(static_cast<unsigned int> (key) >= m_actionHash.size()) {
-            return Action::NONE;
-        }
-        return m_actionHash[key];
-    }
-
-    void i_Queue::registerPress(std::uint64_t tick) noexcept {
-        for(int key : m_monitoredKeys) {
-            if(isKeyDown(key)) {
-                m_keyboardBuffer.push(KeyAction{tick, translateKey(key)});
-            }
-        }
-    }
-
-    KeyAction i_Queue::getPressedKeyForPollKey() noexcept {
+    ActionId i_Queue::getPressedKeyForPollKey() noexcept {
         if(m_keyboardBuffer.empty()) {
-            return KeyAction{0, Action::NONE};
+            return m_nullType;
         }
 
-        auto action = m_keyboardBuffer[0];  //fix : passing head meant head + head index which caused bugs.
+        auto ActionId = m_keyboardBuffer.front();  //fix : passing head meant head + head index which caused bugs.
         m_keyboardBuffer.pop();
-        return action;
+        return ActionId;
     }
 
-    Action i_Queue::getPressedKeyForWaitKey() noexcept {
+    ActionId i_Queue::getPressedKeyForWaitKey() noexcept {
         return translateKey(Utility::waitKey());
     }
 
@@ -57,12 +50,15 @@ namespace Engine::Input {
         m_keyboardBuffer.clear();
     }
 
-    bool i_Queue::isKeyDown(int key) noexcept {
-        return (GetAsyncKeyState(key) & 0x8000) != 0;
-    }
-
     bool i_Queue::empty() const noexcept {
         return m_keyboardBuffer.empty();
+    }
+
+    //////////////////////////////
+    ///////free functions/////////
+    //////////////////////////////
+    bool isKeyDown(int key) noexcept {
+        return (GetAsyncKeyState(key) & 0x8000) != 0;
     }
 
 }
