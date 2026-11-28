@@ -1,10 +1,15 @@
 #pragma once
 
+#include <cstdint>
 #include <vector>
 #include <memory>
 #include "engine/core/IScene.h"
 
 namespace Engine::Core {
+
+    enum class Action : std::uint16_t {
+        EXIT = 0
+    };
 
     class SceneManager {
     private:

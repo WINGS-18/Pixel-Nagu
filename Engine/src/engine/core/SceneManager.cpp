@@ -37,7 +37,7 @@ namespace Engine::Core {
     void SceneManager::startGame(Render::Window& window, float fps) {
         float sleep = 100 / fps;
         auto& timer = Time::getTime();
-        Input::i_Queue events(1, {'Q'}, {Input::Action::EXIT});
+        Input::i_Queue events(1, {{'Q', static_cast<std::uint32_t>(Action::EXIT)}}, 5);
 
         pushScene(0);
 
