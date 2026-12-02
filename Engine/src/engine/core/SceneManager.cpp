@@ -1,56 +1,84 @@
 #include "engine/core/SceneManager.h"
-#include "engine/systems/input/inputQueue.h"
-#include "engine/render/Window.h"
-#include "engine/core/Time.h"
-#include "engine/assets/Utilities.h"
+#include <cstddef>
 
 namespace Engine::Core {
 
-    void SceneManager::pushScene(std::size_t id) {
-        IScene* currentScene = m_scenes[id].get();
+    void SceneManager::registerScene(SceneType id, std::unique_ptr<IScene> scene) {
+        if(m_scenes.contains(id))   return;
+
+        m_scenes.insert(id, std::move(scene));
+    }
+
+    IScene* SceneManager::activeScene() {
+        if(!m_stack.empty()) {
+            return m_stack.back();
+        }
+
+        return nullptr;
+    }
+
+    IScene* SceneManager::manage(SceneRequest request) {
+        
+        switch(request.m_operation) {
+
+            case Operation::PUSH :
+                push(request.m_sceneType);
+                break;
+
+            case Operation::POP :
+                popTill(request.m_sceneType);
+                break;
+
+            case Operation::EXIT :
+                while(!m_stack.empty()) pop();
+                break;
+
+            case Operation::NONE :
+                break;
+
+        }
+
+        return activeScene();
+    }
+
+    void SceneManager::push(SceneType id) {
+        if(!m_scenes.contains(id))  return;
+
+        IScene* currentScene = m_scenes.at(id).get();
 
         if(currentScene != nullptr) {
-            currentScene->onInit();
             m_stack.push_back(currentScene);
         }
     }
 
-    void SceneManager::popScene() {
+    void SceneManager::popTill(SceneType id) {
+
+        if(!m_scenes.contains(id)) {
+            return;
+        }
+
+        bool found = false;
+
+        IScene* targetScene = m_scenes.at(id).get();
+        
+        while(!m_stack.empty()) {
+            if(m_stack.back() == targetScene) {
+                found = true;
+            }
+            
+            if(found) {
+                return;
+            }
+
+            pop();
+        }
+        
+    }
+
+    void SceneManager::pop() {
         if(!m_stack.empty()) {
-            m_stack.back()->onExit();
             m_stack.pop_back();
         }
-    }
-
-    void SceneManager::update(Engine::Input::i_Queue& events, std::uint64_t tick, float dt) {
-        if(!m_stack.empty()) {
-            m_stack.back()->onUpdate(*this, events, tick, dt);
-        }
-    }
-
-    void SceneManager::draw(Render::Window& window) {
-        if(!m_stack.empty()) {
-            m_stack.back()->onRender(window);
-        }
-    }
-
-    void SceneManager::startGame(Render::Window& window, float fps) {
-        float sleep = 100 / fps;
-        auto& timer = Time::getTime();
-        Input::i_Queue events(1, {{'Q', static_cast<std::uint32_t>(Action::EXIT)}}, 5);
-
-        pushScene(0);
-
-        while(isRunning) {
-            timer.startFrame();
-            update(events, timer.getGlobalFrameCounter(), timer.delta());
-            draw(window);
-            events.cleanKeyboardBuffer();
-            timer.sleepUntil(sleep);
-            Utility::clearScreen();
-            window.frameReset();
-        }
-
     }
 
 }
