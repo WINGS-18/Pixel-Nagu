@@ -33,6 +33,7 @@ namespace Engine::Core {
         void push(SceneType id);
         void pop();
         void popTill(SceneType id);
+        void replace(SceneType id);
 
     };
 

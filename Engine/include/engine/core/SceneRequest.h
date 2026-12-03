@@ -10,6 +10,7 @@ namespace Engine::Core {
         NONE,
         PUSH,
         POP,
+        REPLACE,
         EXIT
     };
 
