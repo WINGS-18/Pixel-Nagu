@@ -1,32 +1,31 @@
-#include "engine/core/SceneManager.h"
 #include "game/Scenes/Menu.h"
-#include "game/Scenes/SceneTypes.h"
-#include "engine/systems/input/inputQueue.h"
+#include "engine/core/SceneRequest.h"
+#include "game/Scenes/SceneAssests.h"
+#include "game/Scenes/SceneAssests.h"
 #include <iostream>
 
 namespace sg {
 
-    void MenuScene::onInit() {
-
-    }
-
-    void MenuScene::onExit() {
-        
-    }
-
-    void MenuScene::onUpdate(Engine::Core::SceneManager& sceneManager, Engine::Input::i_Queue& events, std::uint64_t tick, float dt) {
+    Engine::Core::SceneRequest MenuScene::onUpdate(Engine::Input::i_Queue& events, float dt) {
         std::cout << "press any key to play.........\n";
+
         auto key = events.getPressedKeyForWaitKey();
-        if(static_cast<Engine::Core::Action> (key) == Engine::Core::Action::EXIT) {
-            sceneManager.isRunning = false;
-            return;
+
+        if(static_cast<Action> (key) == Action::EXIT) {
+            return 
+                Engine::Core::SceneRequest
+                {
+                    static_cast<Engine::Core::SceneType> (SceneEnum::None),
+                    Engine::Core::Operation::EXIT
+                };
         }
 
-        sceneManager.pushScene(static_cast<std::size_t> (sg::SceneEnum::GameplayScene));
-    }
-
-    void MenuScene::onRender(Engine::Render::Window& window) {
-
+        return 
+            Engine::Core::SceneRequest
+            {
+                static_cast<Engine::Core::SceneType> (SceneEnum::GameplayScene),
+                Engine::Core::Operation::PUSH
+            };
     }
 
 }

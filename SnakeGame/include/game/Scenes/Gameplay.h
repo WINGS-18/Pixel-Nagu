@@ -14,15 +14,15 @@ namespace sg {
         Food m_food;
 
     public:
-        GameplayScene(std::string&& sceneName);
+        GameplayScene();
 
         virtual void onInit() override;
-        virtual void onUpdate(Engine::Core::SceneManager& sceneManager, Engine::Input::i_Queue& events, std::uint64_t tick, float dt) override;
+        virtual Engine::Core::SceneRequest onUpdate(Engine::Input::i_Queue& events, float dt) override;
         virtual void onRender(Engine::Render::Window& window) override;
         virtual void onExit() override;
 
-        bool checkCollisionToSlef(Engine::Core::SceneManager& sceneManager) noexcept;
-        bool checkCollisionToWall(Engine::Core::SceneManager& sceneManager, Engine::Math::Rect<float> snakeHead) noexcept;
+        bool checkCollisionToSlef() noexcept;
+        bool checkCollisionToWall(Engine::Math::Rect<float> snakeHead) noexcept;
         void drawSnake(Engine::Render::Window& window) noexcept;
 
     };

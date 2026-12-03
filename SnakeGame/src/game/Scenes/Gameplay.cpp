@@ -1,14 +1,14 @@
 #include "game/Scenes/Gameplay.h"
+#include "engine/core/SceneRequest.h"
 #include "engine/systems/input/inputQueue.h"
 #include "engine/assets/Utilities.h"
 #include "engine/core/SceneManager.h"
-#include "game/Scenes/SceneTypes.h"
+#include "game/Scenes/SceneAssests.h"
 #include <format>
 
 namespace sg {
 
-    GameplayScene::GameplayScene(std::string&& sceneName) :
-        IScene(std::move(sceneName)),
+    GameplayScene::GameplayScene() :
         m_snake(100), m_food({{'a'}}) {
 
         m_walls = {sg::Wall{30, 1, '#'}, sg::Wall{1, 50, '#'}, sg::Wall{30, 1, '#'}, sg::Wall{1, 50, '#'}};
@@ -27,7 +27,7 @@ namespace sg {
         m_snake.setup();
     }
 
-    void GameplayScene::onUpdate(Engine::Core::SceneManager& sceneManager, Engine::Input::i_Queue& events, std::uint64_t tick, float dt) {
+    Engine::Core::SceneRequest GameplayScene::onUpdate(Engine::Input::i_Queue& events, float dt) {
         Engine::Math::Rect<float> snakeHead;
         m_snake.m_snakeEvents.registerPress();
         events.registerPress();
@@ -46,9 +46,30 @@ namespace sg {
 
         auto systemAction = events.getPressedKeyForPollKey();
 
-        if(static_cast<Engine::Core::Action> (systemAction) == Engine::Core::Action::EXIT)  return;
+        if(static_cast<Action> (systemAction) == Action::EXIT) {
+            return 
+                Engine::Core::SceneRequest
+                {
+                    static_cast<Engine::Core::SceneType> (SceneEnum::None),
+                    Engine::Core::Operation::EXIT
+                };
+        }
 
-        if(checkCollisionToSlef(sceneManager) || checkCollisionToWall(sceneManager, snakeHead)) return;
+        if(checkCollisionToSlef() || checkCollisionToWall(snakeHead)) {
+            return
+                Engine::Core::SceneRequest
+                {
+                    static_cast<Engine::Core::SceneType> (SceneEnum::GameOver),
+                    Engine::Core::Operation::REPLACE
+                };
+        }
+        
+        return
+            Engine::Core::SceneRequest
+            {
+                static_cast<Engine::Core::SceneType> (SceneEnum::None),
+                Engine::Core::Operation::NONE
+            };
     }
 
     void GameplayScene::onRender(Engine::Render::Window& window) {
@@ -71,20 +92,13 @@ namespace sg {
         m_snake.setup();
     }
 
-    bool GameplayScene::checkCollisionToSlef(Engine::Core::SceneManager& sceneManager) noexcept {
-        if(m_snake.didSelfCollide()) {
-            sceneManager.popScene();
-            sceneManager.pushScene(static_cast<std::size_t> (sg::SceneEnum::GameOver));
-            return true;
-        }
-        return false;
+    bool GameplayScene::checkCollisionToSlef() noexcept {
+        return m_snake.didSelfCollide();
     }
 
-    bool GameplayScene::checkCollisionToWall(Engine::Core::SceneManager& sceneManager, Engine::Math::Rect<float> snakeHead) noexcept {
+    bool GameplayScene::checkCollisionToWall(Engine::Math::Rect<float> snakeHead) noexcept {
         for(const auto& wall : m_walls) {
             if(wall.getSpriteGrid().getGlobalBounds().intersect(snakeHead)) {
-                sceneManager.popScene();
-                sceneManager.pushScene(static_cast<std::size_t> (sg::SceneEnum::GameOver));
                 return true;
             }
         }

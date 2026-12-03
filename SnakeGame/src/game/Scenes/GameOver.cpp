@@ -1,36 +1,31 @@
-#include "engine/core/SceneManager.h"
 #include "game/Scenes/GameOver.h"
-#include "engine/assets/Utilities.h"
+#include "engine/core/SceneRequest.h"
+#include "game/Scenes/SceneAssests.h"
 #include "engine/systems/input/inputQueue.h"
 #include <iostream>
 
 namespace sg {
 
-    void GameOver::onInit() {
-
-    }
-
-    void GameOver::onExit() {
-        
-    }
-
-    void GameOver::onUpdate(Engine::Core::SceneManager& sceneManager, Engine::Input::i_Queue& events, std::uint64_t tick, float dt) {
+    Engine::Core::SceneRequest GameOver::onUpdate(Engine::Input::i_Queue& events, float dt) {
 
         std::cout << "press any key to return to menu....\n";
-        auto key = Engine::Utility::waitKey();
-        
-        auto translatedKey = events.translateKey(key - 32);
-        
-        if(static_cast<Engine::Core::Action> (translatedKey) == Engine::Core::Action::EXIT) {
-            sceneManager.isRunning = false;
-            return;
-        }
-        
-        sceneManager.popScene();
-    }
+        auto key = events.getPressedKeyForWaitKey();
 
-    void GameOver::onRender(Engine::Render::Window& window) {
-    
+        if(static_cast<Action> (key) == Action::EXIT) {
+            return 
+                Engine::Core::SceneRequest
+                {
+                    static_cast<Engine::Core::SceneType> (SceneEnum::None),
+                    Engine::Core::Operation::EXIT
+                };
+        }
+
+        return 
+            Engine::Core::SceneRequest
+            {
+                static_cast<Engine::Core::SceneType> (SceneEnum::MenuScene),
+                Engine::Core::Operation::POP
+            };
     }
 
 }
