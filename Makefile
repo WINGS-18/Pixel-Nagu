@@ -15,6 +15,7 @@ SNAKE_SOURCES = SnakeGame/main.cpp \
                 SnakeGame/src/game/Scenes/Menu.cpp \
                 SnakeGame/src/game/Scenes/Gameplay.cpp \
                 SnakeGame/src/game/Scenes/GameOver.cpp \
+                SnakeGame/src/game/Application.cpp \
                 $(ENGINE_SOURCES)
 
 ICE_SOURCES = IceAndWater/main.cpp \
