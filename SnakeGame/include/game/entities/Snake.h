@@ -17,11 +17,11 @@ namespace sg {
     };
 
     inline const ctl::static_flat_map<Direction, Engine::Math::vector2f, 6> directionVectorMap = {
-        {Direction::NONE, Engine::Math::vector2f{0, 0}},
-        {Direction::RIGHT, Engine::Math::vector2f{1, 0}},
-        {Direction::LEFT, Engine::Math::vector2f{-1, 0}},
-        {Direction::UP, Engine::Math::vector2f{0, -1}},
-        {Direction::DOWN, Engine::Math::vector2f{0, 1}}
+        {Direction::NONE, {0, 0}},
+        {Direction::RIGHT, {1, 0}},
+        {Direction::LEFT, {-1, 0}},
+        {Direction::UP, {0, -1}},
+        {Direction::DOWN, {0, 1}}
     };
 
     class Snake {
