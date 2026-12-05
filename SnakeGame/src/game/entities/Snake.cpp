@@ -1,25 +1,30 @@
 #include "game/entities/Snake.h"
 #include "engine/math/vector2C.h"
 #include "engine/systems/input/inputQueue.h"
+#include "game/GameConfig.h"
 
 namespace sg {
+
+    static constexpr std::size_t MIN_SELF_COLLISION_LENGTH = 5;
 
     namespace en = Engine;    
 
     Snake::Snake(std::size_t capacity)
         : m_segments(capacity), m_snakeEvents(2,
-            {
-                {'W', static_cast<std::uint32_t>(Direction::UP)},
-                {'A', static_cast<std::uint32_t>(Direction::LEFT)},
-                {'S', static_cast<std::uint32_t>(Direction::DOWN)},
-                {'D', static_cast<std::uint32_t>(Direction::RIGHT)}
-            },
-            0
-        )
-    {}
+                {
+                    {'W', static_cast<std::uint32_t>(Direction::UP)},
+                    {'A', static_cast<std::uint32_t>(Direction::LEFT)},
+                    {'S', static_cast<std::uint32_t>(Direction::DOWN)},
+                    {'D', static_cast<std::uint32_t>(Direction::RIGHT)}
+                },
+                0
+            )
+    {
+
+    }
 
     void Snake::incrementScore() noexcept {
-        m_score++;
+        ++m_score;
     }
 
     int Snake::getScore() const noexcept {
@@ -28,7 +33,7 @@ namespace sg {
 
     void Snake::setup() {
         m_currDirection = Direction::RIGHT;
-        m_segments.push({2, 1});
+        m_segments.push({START_POS_SNAKE_X, START_POS_SNAKE_Y});
     }
 
     const ctl::ring_buffer<Engine::Math::vector2f>& Snake::getSegments() const noexcept {
@@ -63,7 +68,7 @@ namespace sg {
     }
 
     bool Snake::didSelfCollide() {
-        if(m_segments.size() <= 4) {
+        if(m_segments.size() < MIN_SELF_COLLISION_LENGTH) {
             return false;
         }
 
@@ -103,8 +108,8 @@ namespace sg {
         m_didGrow = true;
     }
 
-    /////////////////////////////////////////////////////////////////
-    ////////////// FOOD IMPLEMENTATION /////////////////////////////
+    ///////////////////////////////////////////////////////////////
+    ////////////// FOOD IMPLEMENTATION ////////////////////////////
     ///////////////////////////////////////////////////////////////
 
     Food::Food(std::initializer_list<std::initializer_list<char>> sprite)

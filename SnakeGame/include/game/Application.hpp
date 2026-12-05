@@ -9,7 +9,7 @@ namespace sg {
     private:
         Engine::Render::Window m_window;
         Engine::Core::SceneManager m_sceneManager;
-        float m_fps;
+        float m_fps {10.0f};
         bool m_isRunning = false;
 
     public:

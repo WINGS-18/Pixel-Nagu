@@ -1,7 +1,6 @@
 #include "game/Scenes/Menu.h"
 #include "engine/core/SceneRequest.h"
-#include "game/Scenes/SceneAssests.h"
-#include "game/Scenes/SceneAssests.h"
+#include "game/GameConfig.h"
 #include <iostream>
 
 namespace sg {
@@ -15,7 +14,7 @@ namespace sg {
             return 
                 Engine::Core::SceneRequest
                 {
-                    static_cast<Engine::Core::SceneType> (SceneEnum::None),
+                    static_cast<Engine::Core::SceneType> (SceneEnum::NONE),
                     Engine::Core::Operation::EXIT
                 };
         }
@@ -23,7 +22,7 @@ namespace sg {
         return 
             Engine::Core::SceneRequest
             {
-                static_cast<Engine::Core::SceneType> (SceneEnum::GameplayScene),
+                static_cast<Engine::Core::SceneType> (SceneEnum::GAMEPLAY),
                 Engine::Core::Operation::PUSH
             };
     }

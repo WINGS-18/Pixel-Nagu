@@ -5,19 +5,19 @@
 #include "game/Application.hpp"
 #include "game/Scenes/Menu.h"
 #include "game/Scenes/GameOver.h"
-#include "game/Scenes/SceneAssests.h"
+#include "game/GameConfig.h"
 
 namespace sg {
 
     Application::Application()
-        : m_window(30, 50), m_isRunning(true) {
+        : m_window(GRID_ROWS, GRID_COLS), m_isRunning(true) {
             auto menu = std::make_unique<sg::MenuScene> ();
             auto gameplay = std::make_unique<sg::GameplayScene> ();
             auto gameover = std::make_unique<sg::GameOver> ();
 
-            m_sceneManager.registerScene(static_cast<Engine::Core::SceneType> (sg::SceneEnum::MenuScene), std::move(menu));
-            m_sceneManager.registerScene(static_cast<Engine::Core::SceneType> (sg::SceneEnum::GameplayScene), std::move(gameplay));
-            m_sceneManager.registerScene(static_cast<Engine::Core::SceneType> (sg::SceneEnum::GameOver), std::move(gameover));
+            m_sceneManager.registerScene(static_cast<Engine::Core::SceneType> (sg::SceneEnum::MENU), std::move(menu));
+            m_sceneManager.registerScene(static_cast<Engine::Core::SceneType> (sg::SceneEnum::GAMEPLAY), std::move(gameplay));
+            m_sceneManager.registerScene(static_cast<Engine::Core::SceneType> (sg::SceneEnum::GAME_OVER), std::move(gameover));
 
     }
 
@@ -33,7 +33,7 @@ namespace sg {
         auto scene = m_sceneManager.manage(
             Engine::Core::SceneRequest
             {
-                static_cast<Engine::Core::SceneType> (SceneEnum::MenuScene),
+                static_cast<Engine::Core::SceneType> (SceneEnum::MENU),
                 Engine::Core::Operation::PUSH
             }
         );

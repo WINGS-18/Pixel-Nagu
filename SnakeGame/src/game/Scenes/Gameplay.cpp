@@ -2,25 +2,25 @@
 #include "engine/core/SceneRequest.h"
 #include "engine/systems/input/inputQueue.h"
 #include "engine/assets/Utilities.h"
-#include "game/Scenes/SceneAssests.h"
+#include "game/GameConfig.h"
 #include <format>
 
 namespace sg {
 
     GameplayScene::GameplayScene() :
-        m_snake(100), m_food({{'a'}}) {
+        m_snake(MAX_SNAKE_CAPACITY), m_food({{'a'}}) {
 
-        m_walls = {sg::Wall{30, 1, '#'}, sg::Wall{1, 50, '#'}, sg::Wall{30, 1, '#'}, sg::Wall{1, 50, '#'}};
+        m_walls = {sg::Wall{GRID_ROWS, 1, '#'}, sg::Wall{1, GRID_COLS, '#'}, sg::Wall{GRID_ROWS, 1, '#'}, sg::Wall{1, GRID_COLS, '#'}};
     }
 
     void GameplayScene::onInit() {
 
-        m_food.setPosition(37, 17);
+        m_food.setPosition(START_POS_FOOD_X, START_POS_FOOD_Y);
 
-        m_walls[0].setPosition(0, 0);
-        m_walls[1].setPosition(0, 0);
-        m_walls[2].setPosition(49, 0);
-        m_walls[3].setPosition(0, 29);
+        m_walls[0].setPosition(PLAY_MIN_X - 1, PLAY_MIN_Y - 1);
+        m_walls[1].setPosition(PLAY_MIN_X - 1, PLAY_MIN_Y - 1);
+        m_walls[2].setPosition(PLAY_MAX_X, PLAY_MIN_Y - 1);
+        m_walls[3].setPosition(PLAY_MIN_X - 1, PLAY_MAX_Y);
 
         m_snake.clear();
         m_snake.setup();
@@ -40,7 +40,7 @@ namespace sg {
         if(m_food.wasEaten(snakeHead)) {
             m_snake.snakeAteFood();
             m_snake.incrementScore();
-            m_food.setPosition(Engine::Utility::randomInt(10, 48), Engine::Utility::randomInt(5, 28));
+            m_food.setPosition(Engine::Utility::randomInt(PLAY_MIN_X, PLAY_MAX_X), Engine::Utility::randomInt(PLAY_MIN_Y, PLAY_MAX_Y));
         }
 
         auto systemAction = events.getPressedKeyForPollKey();
@@ -49,16 +49,16 @@ namespace sg {
             return 
                 Engine::Core::SceneRequest
                 {
-                    static_cast<Engine::Core::SceneType> (SceneEnum::None),
+                    static_cast<Engine::Core::SceneType> (SceneEnum::NONE),
                     Engine::Core::Operation::EXIT
                 };
         }
 
-        if(checkCollisionToSlef() || checkCollisionToWall(snakeHead)) {
+        if(checkCollisionToSelf() || checkCollisionToWall(snakeHead)) {
             return
                 Engine::Core::SceneRequest
                 {
-                    static_cast<Engine::Core::SceneType> (SceneEnum::GameOver),
+                    static_cast<Engine::Core::SceneType> (SceneEnum::GAME_OVER),
                     Engine::Core::Operation::REPLACE
                 };
         }
@@ -66,7 +66,7 @@ namespace sg {
         return
             Engine::Core::SceneRequest
             {
-                static_cast<Engine::Core::SceneType> (SceneEnum::None),
+                static_cast<Engine::Core::SceneType> (SceneEnum::NONE),
                 Engine::Core::Operation::NONE
             };
     }
@@ -86,12 +86,10 @@ namespace sg {
         Engine::Input::i_Queue::clean_os_buffer();
         m_snake.m_snakeEvents.cleanKeyboardBuffer();
         m_snake.resetScore();
-        m_food.setPosition(37, 17);
         m_snake.clear();
-        m_snake.setup();
     }
 
-    bool GameplayScene::checkCollisionToSlef() noexcept {
+    bool GameplayScene::checkCollisionToSelf() noexcept {
         return m_snake.didSelfCollide();
     }
 

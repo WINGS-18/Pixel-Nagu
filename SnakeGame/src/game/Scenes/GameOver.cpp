@@ -1,6 +1,6 @@
 #include "game/Scenes/GameOver.h"
 #include "engine/core/SceneRequest.h"
-#include "game/Scenes/SceneAssests.h"
+#include "game/GameConfig.h"
 #include "engine/systems/input/inputQueue.h"
 #include <iostream>
 
@@ -15,7 +15,7 @@ namespace sg {
             return 
                 Engine::Core::SceneRequest
                 {
-                    static_cast<Engine::Core::SceneType> (SceneEnum::None),
+                    static_cast<Engine::Core::SceneType> (SceneEnum::NONE),
                     Engine::Core::Operation::EXIT
                 };
         }
@@ -23,7 +23,7 @@ namespace sg {
         return 
             Engine::Core::SceneRequest
             {
-                static_cast<Engine::Core::SceneType> (SceneEnum::MenuScene),
+                static_cast<Engine::Core::SceneType> (SceneEnum::MENU),
                 Engine::Core::Operation::POP
             };
     }
