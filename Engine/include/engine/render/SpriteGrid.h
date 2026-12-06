@@ -1,10 +1,3 @@
-/**
- * @file RigidBody.h
- * RigidBody class consists of a vector that stores multiple cells together.
- * The class even holds 2d structures into a single contigous block(flattened 2d -> 1d).
- * This class provides a RigidBody.
- */
-
 #pragma once
 
 #include "engine/math/Rect.h"
