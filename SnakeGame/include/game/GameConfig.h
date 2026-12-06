@@ -1,5 +1,7 @@
 #pragma once
 
+#include "ctl/static_flat_map.hpp"
+#include "engine/systems/input/inputQueue.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -31,7 +33,17 @@ namespace sg {
 
     enum class Action : std::uint8_t {
         NONE = 0,
+        CONFIRM,
+        BACK,
         EXIT
     };
 
+
+    inline const ctl::static_flat_map<int, Engine::Input::ActionId, 20> SYSTEM_BINDINGS = {
+        {' ', static_cast<Engine::Input::ActionId>(Action::CONFIRM)},
+        {'M', static_cast<Engine::Input::ActionId>(Action::BACK)},
+        {'Q', static_cast<Engine::Input::ActionId>(Action::EXIT)}
+    };
+
+    inline constexpr Engine::Input::ActionId NULL_SYSTEM_BINDING = static_cast<Engine::Input::ActionId>(Action::NONE);
 }
