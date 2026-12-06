@@ -7,8 +7,9 @@
 
 namespace sg {
 
-    GameplayScene::GameplayScene() :
-        m_snake(MAX_SNAKE_CAPACITY), m_food({{'a'}}) {
+    GameplayScene::GameplayScene(ScoreStats& stats) :
+
+        m_snake(MAX_SNAKE_CAPACITY), m_food({{'a'}}), m_stats(stats) {
 
         m_walls = {sg::Wall{GRID_ROWS, 1, '#'}, sg::Wall{1, GRID_COLS, '#'}, sg::Wall{GRID_ROWS, 1, '#'}, sg::Wall{1, GRID_COLS, '#'}};
     }
@@ -85,7 +86,11 @@ namespace sg {
     void GameplayScene::onExit() {
         Engine::Input::i_Queue::clean_os_buffer();
         m_snake.m_snakeEvents.cleanKeyboardBuffer();
+
+        m_stats.currentScore = m_snake.getScore();
+        if(m_stats.currentScore > m_stats.highScore)  m_stats.highScore = m_stats.currentScore;
         m_snake.resetScore();
+        
         m_snake.clear();
     }
 

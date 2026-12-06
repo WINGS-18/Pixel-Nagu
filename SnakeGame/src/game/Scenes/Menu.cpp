@@ -1,16 +1,20 @@
 #include "game/Scenes/Menu.h"
 #include "engine/core/SceneRequest.h"
 #include "game/GameConfig.h"
-#include <iostream>
 
 namespace sg {
 
+    MenuScene::MenuScene(ScoreStats& stats)
+        : m_stats(stats) {}
+
     Engine::Core::SceneRequest MenuScene::onUpdate(Engine::Input::i_Queue& events, float dt) {
-        std::cout << "press any key to play.........\n";
+        m_cooldown -=dt;
 
-        auto key = events.getPressedKeyForWaitKey();
+        if(m_cooldown <= 0) events.registerPress();
 
-        if(static_cast<Action> (key) == Action::EXIT) {
+        auto key = events.getPressedKeyForPollKey();
+
+        if(static_cast<Action>(key) == Action::EXIT) {
             return 
                 Engine::Core::SceneRequest
                 {
@@ -19,12 +23,33 @@ namespace sg {
                 };
         }
 
+        if(static_cast<Action>(key) == Action::CONFIRM) {
+            return 
+                Engine::Core::SceneRequest
+                {
+                    static_cast<Engine::Core::SceneType> (SceneEnum::GAMEPLAY),
+                    Engine::Core::Operation::PUSH
+                };
+        }
+
         return 
             Engine::Core::SceneRequest
             {
-                static_cast<Engine::Core::SceneType> (SceneEnum::GAMEPLAY),
-                Engine::Core::Operation::PUSH
+                static_cast<Engine::Core::SceneType> (SceneEnum::NONE),
+                Engine::Core::Operation::NONE
             };
+    }
+
+    void MenuScene::onRender(Engine::Render::Window& window) {
+        window.writeLine(10, 12, "---------------------------");
+        window.writeLine(10, 13, "|                         |");
+        window.writeLine(10, 14, "|   PRESS SPACE TO PLAY   |");
+        window.writeLine(10, 15, "|                         |");
+        window.writeLine(10, 16, "|         QUIT [Q]        |");
+        window.writeLine(10, 17, "|                         |");
+        window.writeLine(10, 18, "---------------------------");
+
+        window.display();
     }
 
 }

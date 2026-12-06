@@ -4,6 +4,7 @@
 #include "engine/render/Window.h"
 #include "game/entities/Snake.h"
 #include "game/entities/Wall.h"
+#include "game/GameStats.hpp"
 
 namespace sg {
 
@@ -12,9 +13,10 @@ namespace sg {
         Snake m_snake;
         std::vector<Wall> m_walls;
         Food m_food;
+        ScoreStats& m_stats;
 
     public:
-        GameplayScene();
+        GameplayScene(ScoreStats& stats);
 
         virtual void onInit() override;
         virtual Engine::Core::SceneRequest onUpdate(Engine::Input::i_Queue& events, float dt) override;
