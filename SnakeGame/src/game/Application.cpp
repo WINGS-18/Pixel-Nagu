@@ -11,9 +11,9 @@ namespace sg {
 
     Application::Application()
         : m_window(GRID_ROWS, GRID_COLS), m_isRunning(true) {
-            auto menu = std::make_unique<sg::MenuScene> ();
-            auto gameplay = std::make_unique<sg::GameplayScene> ();
-            auto gameover = std::make_unique<sg::GameOver> ();
+            auto menu = std::make_unique<sg::MenuScene> (m_stats);
+            auto gameplay = std::make_unique<sg::GameplayScene> (m_stats);
+            auto gameover = std::make_unique<sg::GameOver> (m_stats);
 
             m_sceneManager.registerScene(static_cast<Engine::Core::SceneType> (sg::SceneEnum::MENU), std::move(menu));
             m_sceneManager.registerScene(static_cast<Engine::Core::SceneType> (sg::SceneEnum::GAMEPLAY), std::move(gameplay));
@@ -28,7 +28,7 @@ namespace sg {
     void Application::run() {
         float sleep = 1000 / m_fps;
         auto& timer = Engine::Time::getTime();
-        Engine::Input::i_Queue events(1, {{'q', static_cast<std::uint32_t>(Action::EXIT)}}, 5);
+        Engine::Input::i_Queue events(4, SYSTEM_BINDINGS, NULL_SYSTEM_BINDING);
 
         auto scene = m_sceneManager.manage(
             Engine::Core::SceneRequest
