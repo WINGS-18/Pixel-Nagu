@@ -17,7 +17,7 @@ namespace sg {
 
         virtual Engine::Core::SceneRequest onUpdate(Engine::Input::i_Queue& events, float dt) override;
         virtual void onRender(Engine::Render::Window& window) override;
-
+        virtual void onExit() override;
     };
 
 }

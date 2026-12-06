@@ -58,4 +58,8 @@ namespace sg {
         window.display();
     }
 
+    void GameOver::onExit() {
+        m_cooldown = 0.25f;
+    }
+
 }

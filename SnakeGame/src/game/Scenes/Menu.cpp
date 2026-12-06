@@ -52,4 +52,8 @@ namespace sg {
         window.display();
     }
 
+    void MenuScene::onExit() {
+        m_cooldown = 0.25f;
+    }
+
 }
