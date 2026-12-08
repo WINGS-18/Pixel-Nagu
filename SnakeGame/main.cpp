@@ -1,4 +1,4 @@
-#include "game/Application.hpp"
+#include "snake/Application.hpp"
 
 int main() {
     sg::Application app;

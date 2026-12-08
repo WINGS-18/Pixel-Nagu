@@ -1,6 +1,6 @@
-#include "game/Scenes/GameOver.h"
+#include "snake/Scenes/GameOver.h"
 #include "engine/core/SceneRequest.h"
-#include "game/GameConfig.h"
+#include "snake/GameConfig.h"
 #include "engine/systems/input/inputQueue.h"
 #include <format>
 

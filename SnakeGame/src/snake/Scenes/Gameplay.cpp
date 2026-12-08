@@ -1,8 +1,8 @@
-#include "game/Scenes/Gameplay.h"
+#include "snake/Scenes/Gameplay.h"
 #include "engine/core/SceneRequest.h"
 #include "engine/systems/input/inputQueue.h"
 #include "engine/assets/Utilities.h"
-#include "game/GameConfig.h"
+#include "snake/GameConfig.h"
 #include <format>
 
 namespace sg {

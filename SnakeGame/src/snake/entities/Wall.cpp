@@ -1,4 +1,4 @@
-#include "game/entities/Wall.h"
+#include "snake/entities/Wall.h"
 #include "engine/math/vector2C.h"
 #include "engine/render/SpriteGrid.h"
 

@@ -2,9 +2,9 @@
 
 #include "engine/core/IScene.h"
 #include "engine/render/Window.h"
-#include "game/entities/Snake.h"
-#include "game/entities/Wall.h"
-#include "game/GameStats.hpp"
+#include "snake/entities/Snake.h"
+#include "snake/entities/Wall.h"
+#include "snake/GameStats.hpp"
 
 namespace sg {
 

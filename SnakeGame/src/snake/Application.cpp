@@ -1,11 +1,11 @@
 #include "engine/core/SceneManager.h"
 #include "engine/core/Time.h"
 #include "engine/assets/Utilities.h"
-#include "game/Scenes/Gameplay.h"
-#include "game/Application.hpp"
-#include "game/Scenes/Menu.h"
-#include "game/Scenes/GameOver.h"
-#include "game/GameConfig.h"
+#include "snake/Scenes/Gameplay.h"
+#include "snake/Application.hpp"
+#include "snake/Scenes/Menu.h"
+#include "snake/Scenes/GameOver.h"
+#include "snake/GameConfig.h"
 
 namespace sg {
 

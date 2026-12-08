@@ -1,7 +1,7 @@
-#include "game/entities/Snake.h"
+#include "snake/entities/Snake.h"
 #include "engine/math/vector2C.h"
 #include "engine/systems/input/inputQueue.h"
-#include "game/GameConfig.h"
+#include "snake/GameConfig.h"
 
 namespace sg {
 

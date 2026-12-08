@@ -2,7 +2,7 @@
 
 #include "engine/core/SceneManager.h"
 #include "engine/render/Window.h"
-#include "game/GameStats.hpp"
+#include "snake/GameStats.hpp"
 
 namespace sg {
 

@@ -1,6 +1,6 @@
-#include "game/Scenes/Menu.h"
+#include "snake/Scenes/Menu.h"
 #include "engine/core/SceneRequest.h"
-#include "game/GameConfig.h"
+#include "snake/GameConfig.h"
 
 namespace sg {
 
