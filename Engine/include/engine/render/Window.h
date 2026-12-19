@@ -1,14 +1,3 @@
-/**
- * This class work is to render the graphics or frame on the screen.
- * The class provides necessary overloaded draw functions to draw both RigidBody and
- * SoftBody.
- * Window is a template class, mainly templated to take inputs for height and width
- * of the game frame array.
- * This game frame array is a 1d array which is flattened to store 2d data.
- * Once drawing everything onto a grid we make a string buffer and push all characters into it or overwrite it.
- * At the end m_buffer is displayed. It boosts the performance and also avoids flickering.
- */
-
 #pragma once
 
 #include "SpriteGrid.h"
