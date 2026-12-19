@@ -10,19 +10,19 @@ ENGINE_SOURCES = Engine/src/engine/core/SceneManager.cpp \
                  Engine/src/engine/render/Window.cpp
 
 SNAKE_SOURCES = SnakeGame/main.cpp \
-                SnakeGame/src/game/entities/Snake.cpp \
-                SnakeGame/src/game/entities/Wall.cpp \
-                SnakeGame/src/game/Scenes/Menu.cpp \
-                SnakeGame/src/game/Scenes/Gameplay.cpp \
-                SnakeGame/src/game/Scenes/GameOver.cpp \
-                SnakeGame/src/game/Application.cpp \
+                SnakeGame/src/snake/entities/Snake.cpp \
+                SnakeGame/src/snake/entities/Wall.cpp \
+                SnakeGame/src/snake/Scenes/Menu.cpp \
+                SnakeGame/src/snake/Scenes/Gameplay.cpp \
+                SnakeGame/src/snake/Scenes/GameOver.cpp \
+                SnakeGame/src/snake/Application.cpp \
                 $(ENGINE_SOURCES)
 
 ICE_SOURCES = IceAndWater/main.cpp \
-              IceAndWater/src/game/entities/Player.cpp \
-              IceAndWater/src/game/scenes/Menu.cpp \
-              IceAndWater/src/game/scenes/Gameplay.cpp \
-              IceAndWater/src/game/scenes/GameOver.cpp \
+              IceAndWater/src/iaw/entities/Player.cpp \
+              IceAndWater/src/iaw/scenes/Menu.cpp \
+              IceAndWater/src/iaw/scenes/Gameplay.cpp \
+              IceAndWater/src/iaw/scenes/GameOver.cpp \
               $(ENGINE_SOURCES)
 
 .PHONY: all snake ice clean
