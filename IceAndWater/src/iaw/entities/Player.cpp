@@ -11,9 +11,9 @@ namespace iw {
         : m_sprite(cells), m_role(role), m_state(state),
          m_playerEvents(5,
             {
-                        {'W', static_cast<std::uint32_t>(Action::JUMP)},
-                        {'A', static_cast<std::uint32_t>(Action::MOVE_LEFT)},
-                        {'D', static_cast<std::uint32_t>(Action::MOVE_RIGHT)}
+                        {'W', {static_cast<std::uint32_t>(Action::JUMP)}},
+                        {'A', {static_cast<std::uint32_t>(Action::MOVE_LEFT)}},
+                        {'D', {static_cast<std::uint32_t>(Action::MOVE_RIGHT)}}
             },
             static_cast<std::uint32_t>(Action::NONE)
         ){
@@ -24,9 +24,9 @@ namespace iw {
         : m_sprite(height, width, cell), m_role(role), m_state(state), 
             m_playerEvents(5,
             {
-                        {'W', static_cast<std::uint32_t>(Action::JUMP)},
-                        {'A', static_cast<std::uint32_t>(Action::MOVE_LEFT)},
-                        {'D', static_cast<std::uint32_t>(Action::MOVE_RIGHT)}
+                        {'W', {static_cast<std::uint32_t>(Action::JUMP)}},
+                        {'A', {static_cast<std::uint32_t>(Action::MOVE_LEFT)}},
+                        {'D', {static_cast<std::uint32_t>(Action::MOVE_RIGHT)}}
             },
             static_cast<std::uint32_t>(Action::NONE)
         )

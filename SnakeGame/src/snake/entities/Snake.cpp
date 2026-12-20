@@ -12,10 +12,10 @@ namespace sg {
     Snake::Snake(std::size_t capacity)
         : m_segments(capacity), m_snakeEvents(2,
                 {
-                    {'W', static_cast<std::uint32_t>(Direction::UP)},
-                    {'A', static_cast<std::uint32_t>(Direction::LEFT)},
-                    {'S', static_cast<std::uint32_t>(Direction::DOWN)},
-                    {'D', static_cast<std::uint32_t>(Direction::RIGHT)}
+                    {'W', {static_cast<std::uint32_t>(Direction::UP)}},
+                    {'A', {static_cast<std::uint32_t>(Direction::LEFT)}},
+                    {'S', {static_cast<std::uint32_t>(Direction::DOWN)}},
+                    {'D', {static_cast<std::uint32_t>(Direction::RIGHT)}}
                 },
                 0
             )
