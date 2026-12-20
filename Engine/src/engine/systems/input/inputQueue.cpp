@@ -1,16 +1,17 @@
 #include "engine/systems/input/inputQueue.h"
 #include "engine/assets/Utilities.h"
+#include <cstddef>
 #include <windows.h>
 
 namespace Engine::Input {
 
-    i_Queue::i_Queue(std::size_t size, ctl::static_flat_map<int, ActionId, 20> bindings, ActionId nullType)
+    i_Queue::i_Queue(std::size_t size, ctl::static_flat_map<int, KeyAction, MAX_KEYS_SIZE> bindings, ActionId nullType)
         : m_bindings(bindings), m_keyboardBuffer(size), m_nullType(nullType) {}
 
     ActionId i_Queue::translateKey(int key) noexcept {
         
         if(m_bindings.contains(key)) {
-            return m_bindings.at(key);
+            return m_bindings.at(key).id;
         }
 
         return m_nullType;
@@ -18,9 +19,9 @@ namespace Engine::Input {
 
     void i_Queue::registerPress() noexcept {
         
-        for(int key : m_bindings.keys()) {
-            if(Input::isKeyDown(key)) {
-                m_keyboardBuffer.push(m_bindings.at(key));
+        for(std::size_t i = 0; i < m_bindings.size(); i++) {
+            if(isKeyDown(m_bindings.keys()[i])) {
+                m_keyboardBuffer.push(m_bindings.values()[i].id);
             }
         }
 
